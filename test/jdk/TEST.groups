@@ -626,8 +626,7 @@ jdk_core_manual_no_input = \
     java/util/ArrayList/Bug8146568.java \
     java/util/Vector/Bug8148174.java \
     com/sun/net/httpserver/simpleserver/CommandLinePortNotSpecifiedTest.java \
-    com/sun/net/httpserver/simpleserver/jwebserver/CommandLinePortNotSpecifiedTest.java \
-    java/util/zip/ZipFile/CenSizeMaximum.java
+    com/sun/net/httpserver/simpleserver/jwebserver/CommandLinePortNotSpecifiedTest.java
 
 jdk_security_manual_no_input = \
     :jdk_security_infra \
