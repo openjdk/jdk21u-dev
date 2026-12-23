@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2001, 2021, Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2001, 2026, Oracle and/or its affiliates. All rights reserved.
  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
  *
  * This code is free software; you can redistribute it and/or modify it
@@ -68,10 +68,12 @@ public:
 };
 
 class VM_G1CollectForAllocation : public VM_CollectForAllocation {
+  const uint _node_index;
   bool _gc_succeeded;
 
 public:
-  VM_G1CollectForAllocation(size_t         word_size,
+  VM_G1CollectForAllocation(uint           node_index,
+                            size_t         word_size,
                             uint           gc_count_before,
                             GCCause::Cause gc_cause);
   virtual VMOp_Type type() const { return VMOp_G1CollectForAllocation; }
