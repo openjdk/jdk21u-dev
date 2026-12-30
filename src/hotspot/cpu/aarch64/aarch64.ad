@@ -8554,6 +8554,20 @@ instruct castII(iRegI dst)
   ins_pipe(pipe_class_empty);
 %}
 
+// Preserve the iRegINoSp operand through CastII as some consumers of CastII node
+// like ConvHF2F forbid the stack pointer as an input (please see convHF2F_reg_reg
+// rule which requires input to be in an iRegINoSp register).
+instruct castII_nosp(iRegINoSp dst)
+%{
+  match(Set dst (CastII dst));
+
+  size(0);
+  format %{ "# castII of $dst" %}
+  ins_encode(/* empty encoding */);
+  ins_cost(0);
+  ins_pipe(pipe_class_empty);
+%}
+
 instruct castLL(iRegL dst)
 %{
   match(Set dst (CastLL dst));
